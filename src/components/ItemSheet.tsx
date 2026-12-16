@@ -64,8 +64,8 @@ export default function ItemSheet({ menu, item, onClose, onAdd }: Props) {
     >
       <div className="sheet-enter mx-auto flex max-h-[90vh] w-full max-w-[560px] flex-col rounded-t-[28px] bg-cream">
         <div className="flex items-center gap-3.5 px-4 pb-3 pt-5">
-          <span className="grid h-[68px] w-[68px] flex-none place-items-center rounded-2xl bg-cream-deep">
-            <ItemArt itemId={item.id} category={item.category} size={52} />
+          <span className="grid h-[68px] w-[68px] flex-none place-items-center overflow-hidden rounded-2xl bg-cream-deep">
+            {item.imageUrl ? <img src={item.imageUrl} alt={item.name} className="h-full w-full object-cover" /> : <ItemArt itemId={item.id} category={item.category} size={52} />}
           </span>
           <div className="min-w-0 flex-1">
             <h2 className="truncate font-craft text-[22px] font-bold leading-snug">{item.name}</h2>
@@ -77,10 +77,13 @@ export default function ItemSheet({ menu, item, onClose, onAdd }: Props) {
         </div>
 
         <div className="overflow-y-auto px-4 pt-2">
-          {group('อุณหภูมิ', 'เลือก 1 อย่าง', o.temp, (id) => s.temp === id, (id) => pick('temp', id))}
-          {group('ขนาด', 'เลือก 1 อย่าง', o.size, (id) => s.size === id, (id) => pick('size', id))}
-          {group('ความหวาน', 'เลือก 1 อย่าง', o.sweet, (id) => s.sweet === id, (id) => pick('sweet', id))}
-          {group('เพิ่มเติม', 'เลือกได้หลายอย่าง', o.addons, (id) => s.addons.includes(id), toggleAddon, true)}
+          {item.description && <p className="mb-4 text-sm leading-relaxed text-espresso-soft">{item.description}</p>}
+          {item.customizable && <>
+            {group('อุณหภูมิ', 'เลือก 1 อย่าง', o.temp, (id) => s.temp === id, (id) => pick('temp', id))}
+            {group('ขนาด', 'เลือก 1 อย่าง', o.size, (id) => s.size === id, (id) => pick('size', id))}
+            {group('ความหวาน', 'เลือก 1 อย่าง', o.sweet, (id) => s.sweet === id, (id) => pick('sweet', id))}
+            {group('เพิ่มเติม', 'เลือกได้หลายอย่าง', o.addons, (id) => s.addons.includes(id), toggleAddon, true)}
+          </>}
         </div>
 
         <div className="border-t border-crumb bg-cream px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-3">

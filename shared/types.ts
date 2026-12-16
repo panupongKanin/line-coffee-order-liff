@@ -13,6 +13,10 @@ export interface MenuItem {
   emoji: string;
   price: number;
   customizable: boolean;
+  imageUrl?: string;
+  description?: string;
+  available?: boolean;
+  sortOrder?: number;
 }
 
 export interface MenuCategory {

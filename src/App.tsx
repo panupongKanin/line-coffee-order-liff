@@ -72,9 +72,14 @@ function Ready({ cfg, menu, token, toastMsg, toast }: {
 }) {
   const client = makeClient(token);
   const [view, setView] = useState<View>({ name: 'menu' });
-  const [activeCat, setActiveCat] = useState(menu.categories[0]?.id ?? '');
+  const currentParams = new URLSearchParams(window.location.search);
+  const liffState = currentParams.get('liff.state');
+  const stateUrl = liffState ? new URL(liffState, window.location.origin) : null;
+  const initialProductId = currentParams.get('productId') || stateUrl?.searchParams.get('productId') || null;
+  const initialProduct = menu.items.find((item) => item.id === initialProductId && item.available !== false) || null;
+  const [activeCat, setActiveCat] = useState(initialProduct?.category ?? menu.categories[0]?.id ?? '');
   const [cart, setCart] = useState<CartLine[]>([]);
-  const [sheetItem, setSheetItem] = useState<MenuItem | null>(null);
+  const [sheetItem, setSheetItem] = useState<MenuItem | null>(initialProduct);
 
   // จำนวนในตะกร้าต่อเมนู (รวมทุกตัวเลือกของเมนูเดียวกัน) ใช้แสดงป้ายเลขบนการ์ดเมนู
   const countsByItem = useMemo(() => {
@@ -87,11 +92,6 @@ function Ready({ cfg, menu, token, toastMsg, toast }: {
     setCart((c) => mergeIntoCart(c, lineFromSheet(menu, s)));
   };
   const openItem = (item: MenuItem) => {
-    if (!item.customizable) {
-      addLine({ item, temp: 'hot', size: 'M', sweet: '100', addons: [], qty: 1 });
-      toast(`เพิ่ม ${item.name} แล้ว`);
-      return;
-    }
     setSheetItem(item);
   };
   const qtyChange = (index: number, delta: number) => {

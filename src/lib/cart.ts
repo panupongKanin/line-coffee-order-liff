@@ -13,6 +13,7 @@ const optAdd = (list: MenuOption[], id: string | null): number => list.find((o) 
 const optLabel = (list: MenuOption[], id: string | null): string => list.find((o) => o.id === id)?.label ?? '';
 
 export function sheetUnit(menu: Menu, s: SheetState): number {
+  if (!s.item.customizable) return s.item.price;
   const o = menu.options;
   return s.item.price + optAdd(o.temp, s.temp) + optAdd(o.size, s.size) + optAdd(o.sweet, s.sweet) + s.addons.reduce((sum, a) => sum + optAdd(o.addons, a), 0);
 }

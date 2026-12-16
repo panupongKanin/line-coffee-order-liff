@@ -12,7 +12,7 @@ interface Props {
 }
 
 export default function MenuView({ menu, activeCat, onSetCat, onOpenItem, countsByItem }: Props) {
-  const items = menu.items.filter((i) => i.category === activeCat);
+  const items = menu.items.filter((i) => i.category === activeCat && i.available !== false).sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
 
   return (
     <div>
@@ -54,8 +54,8 @@ export default function MenuView({ menu, activeCat, onSetCat, onOpenItem, counts
                 aria-label={`${item.name} ฿${baht(item.price)}${count ? ` มีในตะกร้า ${count} ที่` : ''}`}
                 className="relative flex w-full items-center gap-3.5 rounded-[20px] border border-crumb bg-cream-card p-3 text-left shadow-lift transition-transform active:scale-[0.985]"
               >
-                <span className="relative grid h-[72px] w-[72px] flex-none place-items-center rounded-2xl bg-cream-deep">
-                  <ItemArt itemId={item.id} category={item.category} size={56} />
+                <span className="relative grid h-[72px] w-[72px] flex-none place-items-center overflow-hidden rounded-2xl bg-cream-deep">
+                  {item.imageUrl ? <img src={item.imageUrl} alt={item.name} className="h-full w-full object-cover" /> : <ItemArt itemId={item.id} category={item.category} size={56} />}
                   {count > 0 && (
                     <span className="absolute -left-1.5 -top-1.5 grid h-6 min-w-[24px] place-items-center rounded-full bg-espresso px-1.5 text-xs font-bold text-cream-card">
                       {count}
